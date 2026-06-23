@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/ArchitectureLibrary/">
+    <Project Path="Constants/Constants.csproj" Id="46295d6e-4ca4-4943-9396-fa10749c5434" />
+    <Project Path="Data.Implementation/Data.Implementation.csproj" />
+    <Project Path="Data.Interface/Data.Interface.csproj" />
+    <Project Path="Entity/Entity.csproj" />
+    <Project Path="Infrastructure/Infrastructure.csproj" Id="7a0eb51d-bce1-4a46-8f94-da20ad7235ff" />
+    <Project Path="Service.Interface/Service.Interface.csproj" />
+    <Project Path="Service/Service.csproj" />
+  </Folder>
+  <Project Path="DemoProject/DynamicCRUD.csproj" />
+</Solution>
