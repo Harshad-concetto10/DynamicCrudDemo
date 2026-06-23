@@ -1,0 +1,146 @@
+﻿@using static Infrastructure.CommonHelper
+
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-plus-fill"></i> @(IsEditMode ? "Edit Customer" : "Add New Customer")
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" @onclick="OnClose"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    Customer Name <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-person"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                       @bind="customerModel.CustomerName"
+                                           placeholder="Enter customer name" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    Email <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-envelope"></i>
+                                    </span>
+                                    <input type="email"
+                                           class="form-control"
+                                       @bind="customerModel.Email"
+                                           placeholder="Enter email address" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">
+                                    Phone Number<span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-telephone"></i>
+                                    </span>
+                                    <input type="tel"
+                                           class="form-control"
+                                       @bind="customerModel.PhoneNumber"
+                                           placeholder="Enter phone number" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                       @bind="customerModel.Address"
+                                           placeholder="Enter address" />
+                                </div>
+                            </div>
+
+                            @* <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Products</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-box-seam"></i>
+                                    </span>
+                                <RadzenDropDown Data="@products"
+                                                TextProperty="Name"
+                                                ValueProperty="Id"
+                                                @bind-Value="customerModel.ProductIds"
+                                                Multiple="true"
+                                                Placeholder="Select Products" />
+                                </div>
+                            </div> *@
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(ErrorMessage))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill"></i> @ErrorMessage
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(SuccessMessage))
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <i class="bi bi-check-circle-fill"></i> @SuccessMessage
+                            </div>
+                        }
+                    @* <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Upload Image</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+                            <InputFile OnChange="HandleImageUpload" />
+                            @if (!string.IsNullOrEmpty(customerModel.ProfileUrlUniqueName))
+                            {
+                                <img src="@($"{AppConstants.UploadFolder}{customerModel.ProfileUrlUniqueName}")" class="img-thumbnail" style="width: 150px;" />
+                            }
+                        </div>
+                    </div> *@
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="OnClose">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" @onclick="HandleSave" disabled="@IsSaving">
+                        @if (IsSaving)
+                        {
+                            <span class="spinner-border spinner-border-sm me-2"></span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-check-circle"></i>
+                        }
+                        @(IsEditMode ? "Update" : "Save") Customer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<style>
+    .modal.show {
+        display: block;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+    }
+</style>
